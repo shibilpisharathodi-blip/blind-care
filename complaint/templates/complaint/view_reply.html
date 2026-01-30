@@ -1,0 +1,33 @@
+{% extends "temp/userbase.html" %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>view reply</title>
+</head>
+<body>
+<center>
+    <h1 style="color: black"><font face="Copperplate Gothic">view reply</font></h1>
+	<table border="2">
+		<tr style="color: black">
+			<th>Complaint</th>
+			<th>date</th>
+			<th>time</th>
+			<th>user_id</th>
+			<th>reply</th>
+		</tr>
+         {% for i in a %}
+		<tr style="color: black">
+			<td>{{ i.complaint }}</td>
+			<td>{{ i.date }}</td>
+			<td>{{ i.time }}</td>
+			<td>{{ i.user.user_name }}</td>
+			<td>{{ i.reply }}</td>
+		</tr>
+        {% endfor %}
+		
+	</table>
+</center>
+</body>
+</html>
+{% endblock %}

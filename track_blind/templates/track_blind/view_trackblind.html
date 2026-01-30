@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>view track blind</title>
+</head>
+<body>
+<center>
+	<h1 style="color: white">view Track_blind</h1>
+	<table border="2">
+		<tr style="color: white">
+			<th>Track</th>
+			<th>date</th>
+			<th>time</th>
+			<th>Location</th>
+			<th>blind_id</th>
+		</tr>
+        {% for i in a %}
+		<tr>
+			<td>{{ i.track }}</td>
+			<td>{{ i.date }}</td>
+			<td>{{ i.time}}</td>
+			<td>{{ i.location }}</td>
+			<td>{{ i.blind.name }}</td>
+		</tr>
+        {% endfor %}
+		
+	</table>
+</center>
+</body>
+</html>

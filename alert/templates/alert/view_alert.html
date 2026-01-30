@@ -1,0 +1,30 @@
+{% extends "temp/userbase.html" %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>view alert</title>
+</head>
+<body>
+<center>
+    <h1 style="color: black"><font face="Copperplate Gothic"> view Alert</font></h1>
+	<table border="2">
+		<tr style="color: black">
+			<th>alert</th>
+			<th>blind_id</th>
+			<th>date</th>
+			<th>time</th>
+		</tr>
+        {% for i in a %}
+		<tr>
+			<td>{{ i.alert }}</td>
+			<td>{{ i.blind.name }}</td>
+			<td>{{ i.date }}</td>
+			<td>{{ i.time }}</td>
+		</tr>
+        {% endfor %}
+		
+	</table>
+</center>
+</body>
+</html>{% endblock %}

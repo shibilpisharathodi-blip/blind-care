@@ -1,0 +1,170 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+             background-color: black;
+            {#background-image: url("/static/img/pppp.png");  /* Transparent background */#}
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 2em;
+            text-align: left;
+            margin-left: 10px;  /* Adjusted for more left alignment */
+        }
+
+        form {
+            {#background-color: rgba(26, 118, 209, 0.8);  /* Transparent blue background with opacity */#}
+            padding: 20px;
+            border-radius: 8px;
+            width: 70%;
+            margin-left: 0;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input[type="text"], input[type="password"], input[type="date"], input[type="email"],
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: transparent;  /* Transparent background with opacity */
+            color: white;
+        }
+        input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+    color: white;  /* Change text color to white when typing */
+    background-color: rgba(0, 0, 0, 0.5); /* Optional: Make the background slightly darker */
+}
+
+        input[type="radio"] {
+            margin: 0 10px 0 0;
+        }
+
+        input[type="submit"] {
+            background-color: #2B343E;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        select {
+            padding: 10px;
+        }
+
+        .form-control {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1><center><font face="Impact" color="#fafad2">REGISTER</font></center></h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>Name:</td>
+                <td style="color: white"><input type="text" name="uname" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td style="color: white"><input type="password" name="psw" required=""></td>
+            </tr>
+            <tr>
+                <td>D.O.B:</td>
+                <td style="color: white"><input type="date" name="d.o.b" required=""></td>
+            </tr>
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender" checked="" required=""> Male
+                    <input type="radio" name="gender"> Female
+                    <input type="radio" name="gender"> Other
+                </td>
+            </tr>
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="address" cols="20" rows="9" required="" placeholder="Enter your address"></textarea></td>
+            </tr>
+            <tr>
+                <td>District:</td>
+                <td style="color: black"><select name="dist" required="">
+                    <option>--select--</option>
+                    <option value="kozhikode">Kozhikode</option>
+                    <option value="malappuram">Malappuram</option>
+                    <option value="palakkad">Palakkad</option>
+                    <option value="trissur">Trissur</option>
+                    <option value="alappuzha">Alappuzha</option>
+                    <option value="kannur">Kannur</option>
+                    <option value="kasargode">Kasargode</option>
+                    <option value="thiruvananthapuram">Thiruvananthapuram</option>
+                    <option value="eranamkulam">Eranakulam</option>
+                    <option value="kollam">Kollam</option>
+                    <option value="kottayam">Kottayam</option>
+                    <option value="pathanamthitta">Pathanamthitta</option>
+                    <option value="wayanad">Wayanad</option>
+                    <option value="idukki">Idukki</option>
+                </select></td>
+            </tr>
+            <tr>
+                <td>State:</td>
+                <td><input type="text" name="state" required=""></td>
+            </tr>
+            <tr>
+                <td>Region:</td>
+                <td><input type="text" name="region" required=""></td>
+            </tr>
+            <tr>
+                <td>Phone No:</td>
+                <td><input type="text" name="no" pattern="[0-9]{10}" minlength="10" maxlength="10" required=""></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" required=""></td>
+            </tr>
+            <tr>
+                <td>Image:</td>
+                <td><input type="file" name="image" required=""></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Register"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
+{% endblock %}

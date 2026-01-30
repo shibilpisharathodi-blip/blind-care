@@ -1,0 +1,29 @@
+{% extends "temp/userbase.html" %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>view criminal details</title>
+</head>
+<body>
+<center>
+    <h1 style="color: black"><font face="Copperplate Gothic">view criminal details </font></h1>
+	<table border="2">
+		<tr style="color: black">
+			<th>Name</th>
+			<th>Image</th>
+			<th>policestation_id</th>
+		</tr>
+         {% for i in a %}
+		<tr style="color: black">
+			<td>{{ i.name }}</td>
+			<td><img src="/static/{{ i.image }}" height="100px" width="100px"></td>
+			<td>{{ i.policestation.policestation_name }}</td>
+		</tr>
+        {% endfor %}
+		
+	</table>
+</center>
+</body>
+</html>
+{% endblock %}

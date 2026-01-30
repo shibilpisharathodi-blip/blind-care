@@ -1,0 +1,24 @@
+{% extends "temp/userbase.html" %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>view instructions</title>
+</head>
+<body>
+<center>
+    <h1 style="color: black"><font face="Copperplate Gothic">view instructions</font></h1>
+	<table border="2">
+		<tr style="color: black">
+			<th>instructions</th>
+		</tr>
+         {% for i in a %}
+		<tr style="color: black">
+			<td>{{ i.instruction }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+</body>
+</html>
+{% endblock %}
